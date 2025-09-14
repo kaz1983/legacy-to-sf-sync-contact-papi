@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:json="http://www.mulesoft.org/schema/mule/json" xmlns:xml-module="http://www.mulesoft.org/schema/mule/xml-module"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/xml-module http://www.mulesoft.org/schema/mule/xml-module/current/mule-xml-module.xsd
+http://www.mulesoft.org/schema/mule/json http://www.mulesoft.org/schema/mule/json/current/mule-json.xsd">
+	<sub-flow name="contact-schema-validator-subflow" doc:id="f5ce2e1a-69aa-4e8f-b9a4-113fa597c109" >
+		<ee:transform doc:name="updateFlowName" doc:id="9b6a1186-60ef-4b45-9c4f-7da90859b5af" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+(vars.propertiesVars update{
+	case flowName at .flowName -> vars.propertiesVars.common.flowName.schemaValidator
+})]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="BEFOR SCHEMA VALIDATOR" doc:id="ea6c1151-4008-42a4-b668-408aa387fbb1" message="#[vars.propertiesVars]"/>
+		<json:validate-schema doc:name="Validate contact schema" doc:id="24934af0-fc4f-4343-a090-32fd23a2f702" schema="schemas/contacts-schema.json">
+			<json:content ><![CDATA[#[vars.schemaPayload]]]></json:content>
+		</json:validate-schema>
+		<logger level="INFO" doc:name="AFTER SCHEMA VALIDATOR" doc:id="e3268d50-bba4-43a0-811a-6c58243ad209" message="#[vars.propertiesVars]" />
+	</sub-flow>
+</mule>

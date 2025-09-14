@@ -1,0 +1,9 @@
+%dw 2.0
+
+type auto_5eb8dd99_aa35_4dfa_93b2_8a667f15a317_Output_Variables_outboundHeaders = {|
+  "x-correlation-id"?: String, 
+  "x-ratelimit-limit"?: Number, 
+  "x-ratelimit-remaining"?: Number, 
+  "x-ratelimit-reset"?: Number
+|}
+

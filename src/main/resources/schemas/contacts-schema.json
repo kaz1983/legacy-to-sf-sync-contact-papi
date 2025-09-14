@@ -1,0 +1,200 @@
+{
+    "type": "array",
+    "items": {
+        "type": "object",
+        "required": [
+            "contact"
+        ],
+        "properties": {
+            "contact": {
+                "type": "object",
+                "title": "The Contact Schema",
+                "required": [
+                    "conId"
+                ],
+                "properties": {
+                    "conId": {
+                        "type": "number"
+                    },
+                    "irNo": {
+                        "type": "number"
+                    },
+                    "leNa": {
+                        "type": "string"
+                    },
+                    "leFormCd": {
+                        "type": "string"
+                    },
+                    "birthDa": {
+                        "type": "array"
+                    },
+                    "deathDa": {
+                        "type": "array"
+                    },
+                    "gndrCd": {
+                        "type": "string"
+                    },
+                    "gndrDesc": {
+                        "type": "string"
+                    },
+                    "mrtlStatCd": {
+                        "type": "string"
+                    },
+                    "mrtlStatDesc": {
+                        "type": "string"
+                    },
+                    "annlIncmAmt": {
+                        "type": "number"
+                    },
+                    "conTyCd": {
+                        "type": "string"
+                    },
+                    "actlRetrMth": {
+                        "type": "number"
+                    },
+                    "actlRetrYr": {
+                        "type": "number"
+                    },
+                    "birthIsoCtryCd": {
+                        "type": "string"
+                    },
+                    "birthYyyyDa": {
+                        "type": "number"
+                    },
+                    "birthMmDa": {
+                        "type": "number"
+                    },
+                    "birthDdDa": {
+                        "type": "number"
+                    },
+                    "emplrAdrTxt": {
+                        "type": "string"
+                    },
+                    "emplrNa": {
+                        "type": "string"
+                    },
+                    "empltInd": {
+                        "type": "string"
+                    },
+                    "esCityNa": {
+                        "type": "string"
+                    },
+                    "esAdmDivAbbrNa": {
+                        "type": "string"
+                    },
+                    "esIsoCtryCd": {
+                        "type": "string"
+                    },
+                    "estbDa": {
+                        "type": "array"
+                    },
+                    "induClassCd": {
+                        "type": "string"
+                    },
+                    "keyRefSrceInd": {
+                        "type": "string"
+                    },
+                    "mrgeDa": {
+                        "type": "array"
+                    },
+                    "netWrthAmt": {
+                        "type": "number"
+                    },
+                    "occupGrpCd": {
+                        "type": "string"
+                    },
+                    "retrInd": {
+                        "type": "string"
+                    },
+                    "solForChrtyInd": {
+                        "type": "string"
+                    },
+                    "telCallPrfdCd": {
+                        "type": "string"
+                    },
+                    "usCaTaxTrtyInd": {
+                        "type": "string"
+                    },
+                    "emplCnt": {
+                        "type": "number"
+                    },
+                    "emplAvAgeNo": {
+                        "type": "number"
+                    },
+                    "taxRtPct": {
+                        "type": "number"
+                    },
+                    "netIncmAmt": {
+                        "type": "number"
+                    },
+                    "totSalesAmt": {
+                        "type": "number"
+                    },
+                    "estbYyyyDa": {
+                        "type": "number"
+                    },
+                    "sboInd": {
+                        "type": "string"
+                    },
+                    "leFormTribalLawInd": {
+                        "type": "string"
+                    },
+                    "leChrtyInd": {
+                        "type": "string"
+                    },
+                    "ptnrshpEndDthPtnrInd": {
+                        "type": "string"
+                    },
+                    "edjEmplCd": {
+                        "type": "string"
+                    },
+                    "nyseFirmCd": {
+                        "type": "string"
+                    },
+                    "nasdFirmCd": {
+                        "type": "string"
+                    },
+                    "publyTrddCoCd": {
+                        "type": "string"
+                    },
+                    "secFirmCd": {
+                        "type": "string"
+                    },
+                    "ctlShhldrCd": {
+                        "type": "string"
+                    },
+                    "fstGvnNa": {
+                        "type": "string"
+                    },
+                    "midGvnNa": {
+                        "type": "string"
+                    },
+                    "mainFamNa": {
+                        "type": "string"
+                    },
+                    "conPrfdfsNa": {
+                        "type": "string"
+                    },
+                    "alphaDsplNa": {
+                        "type": "string"
+                    },
+                    "alphaSortNa": {
+                        "type": "string"
+                    },
+                    "fullInitsNa": {
+                        "type": "string"
+                    },
+                    "othFamNa": {
+                        "type": "string"
+                    },
+                    "sitnCd": {
+                        "type": "string"
+                    },
+                    "sitnDesc": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

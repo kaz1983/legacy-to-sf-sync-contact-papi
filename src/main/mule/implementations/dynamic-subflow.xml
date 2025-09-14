@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="dynamic-evaluate-subflow" doc:id="13140b19-a563-4f73-bdf0-1db1ddcda407" >
+		<!-- [STUDIO:"updateFlowName"]<ee:transform doc:name="updateFlowName" doc:id="d3fb4950-6c23-45cf-98a2-b88de9d59506" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="loggingVars" ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+(vars.loggingVars update{
+	case flowName at .flowName -> vars.propertiesVars.common.flowName.dynamicEvaluateSubflow
+	case executionState at .executionState -> vars.propertiesVars.common.tracePoint.subFlowStart
+})
+&#93;&#93;></ee:set-variable>
+			</ee:variables>
+		</ee:transform> [STUDIO] -->
+		<set-variable value="#[%dw 2.0&#10;output application/json&#10;---&#10;(vars.loggingVars update{&#10;	case flowName at .flowName -&gt; vars.propertiesVars.common.flowName.dynamicEvaluateSubflow&#10;	case executionState at .executionState -&gt; vars.propertiesVars.common.tracePoint.subFlowStart&#10;	case content at .content -&gt; null&#10;})]" doc:name="Update flowName and executionState" doc:id="55aaf2f0-6e4d-486e-8313-b47bfb6d2563" variableName="loggingVars"/>
+		<logger level="INFO" doc:name="BEFORE CONTACT DYNAMIC EVALUATE" doc:id="e929ebfe-6c0e-42ea-a87b-bb7d4f3e84c5" message='#[%dw 2.0 &#10;output application/json skipNullOn="everywhere"&#10;---&#10;vars.loggingVars]'/>
+		<ee:dynamic-evaluate doc:name="Dynamic Evaluate" doc:id="3aea1b77-3595-4ab4-a272-eca2cf621cad" expression='#[readUrl("classpath://" ++ "dwl/dynamicFlow.dwl", "text/plain")]' target="flowName"/>
+		<flow-ref doc:name="Flow Ref - Route based on Table name" doc:id="54cf1169-ca8b-4ec2-8e50-ade362d3fa26" name="#[vars.flowName]"/>
+		<set-variable value="#[%dw 2.0&#10;output application/json&#10;---&#10;(vars.loggingVars update{&#10;	case content at .content -&gt; vars.flowName&#10;})]" doc:name="UpdateContent" doc:id="2cb9ed1f-75c6-4cb2-8469-c124aa82d041" variableName="loggingVars"/>
+		<logger level="INFO" doc:name="AFTER CONTACT DYNAMIC EVALUATE" doc:id="2505f0c5-4a0e-4394-9f3f-6895b0c26f8b" message='#[%dw 2.0 &#10;output application/json skipNullOn="everywhere"&#10;---&#10;vars.loggingVars]' />
+	</sub-flow>
+</mule>

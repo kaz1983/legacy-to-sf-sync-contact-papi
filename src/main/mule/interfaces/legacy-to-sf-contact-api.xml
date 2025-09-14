@@ -1,0 +1,1211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
+   <flow name="legacy-to-sf-contact-api-main">
+        <http:listener config-ref="legacy-to-sf-contact-api-httpListenerConfig" path="/api/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <!-- [STUDIO:"PersonProfilePayload"]<ee:transform doc:name="PersonProfilePayload" doc:id="2687db5e-26cd-4608-9a3b-2f322173f793" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="originalPayload" ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+{
+	"metadata":{
+		"action": "insert",
+		"publisher": "Mainframe",
+		"tableName": "CONTACT_12250",
+		"workflowsource": "",
+		"offset":"1016548",
+		"partition": "9",
+		"createtime": "2025-08-01 T12.40.56.828Z"
+		
+	},
+	"payload":{
+		"contact":{
+			"conId": 287540369,
+			"leNa": "Bank of ABC",
+			"leFormCd": "A",
+			"birthDa":[
+				1980,
+				1,
+				1
+			&#93;,
+			"deathDa": [
+				2000,
+				1,
+				1
+			&#93;,
+			"gndrCd": "M",
+			"gndrDesc": "Male",
+			"mrtlStatCd": "M",
+			"mrtlStatDesc": "Married",
+			"annlIncmAmt": 123000,
+			"conTyCd": "I",
+			"actlRetrMth": 1,
+			"actlRetrYr": 2,
+			"birthIsoCtryCd": "AF",
+			"birthYyyyDa": 24,
+			"emplrAdrTxt": "1234 TEST RD",
+			"emplrNa": "Employer",
+			"empltInd": "Y",
+			"esCityNa": "St Louis",
+			"esAdmDivAbbrNa": "MO",
+			"esIsoCtryCd": "US",
+			"estbDa":[
+				2021,
+				12,
+				10
+			&#93;,
+			"keyRefSrceInd": "",
+			"mrgeDa": [
+				202,
+				1,
+				1
+			&#93;,
+			"netWrthAmt": 1000000,
+			"occupGrpCd": "100",
+			"retrInd": "N",
+			"solForChrtyInd": "",
+			"telCallPrfdCd": "1",
+			"usCaTaxTrtyInd": "",
+			"emplCnt": 100,
+			"emplAvgAgeNo": 40,
+			"taxRtPct": 50,
+			"netIncmAmt": 66,
+			"totSalesAmt": 100000,
+			"sboInd": "",
+			"leFormTribalLawInd": "",
+			"leChrtyInd": "",
+			"ptnrshpEndDthPtnrInd": "",
+			"abcemplCd": "",
+			"nyseFirmCd": "",
+			"publyTrdCoCd": "",
+			"secFirmCd": "",
+			"ctlShrhldrCd": "",
+			"fstGvnNa": "",
+			"midGvnNa": "",
+			"mainFamNa": "Test Contact",
+			"conPrfdFstNa": "Preferred Name",
+			"alphaDsplyNa": "Bank of ABC",
+			"alphaSortNa": "Bank of ABC",
+			"fullInitsNa": "",
+			"othFamNa": "",
+			"sltnCd": "Y",
+			"sltnDesc": "",
+			"snrtySufxCd": "2",
+			"snrtySufxDesc": "",
+			"callPrmsnInd": true,
+			"callPrmsnAsked": false,
+			"revsnUt": "2025-08-10-15.16.39.164000",
+			"taxInfo":{
+				"tinTyCd": "T",
+				"tinNo": "990296123",
+				"isoCtryCd": "US",
+				"tinNoStatCd": "Y",
+				"prtOnAuthFormInd": ""
+			},
+			"taxInfoList": [
+				{
+					"tinTyCd": "T",
+					"tinNo": "990296123",
+					"isoCtryCd": "US",
+					"tinNoStatCd": "Y",
+					"prtOnAuthFormInd": ""
+				}
+			&#93;,
+			"rsdnIsoCtryCd": "US",
+			"rsdnAdmvDivAbbr": "MO",
+			"massMailInd": "N",
+			"locId": "en_US",
+			"conSgmtCd": "",
+			"leadSrceTyCd": "W",
+			"childGiftInd": "",
+			"xtrlAssetOwnInd": "",
+			"isoA3CrncyCd": "USD",
+			"vndrAcctNo": "",
+			"prosSrceCd": "",
+			"grprntInd": "",
+			"dpdntQty": 30,
+			"termDa":[
+				2022,
+				8,
+				6
+			&#93;,
+			"mostRcntResolDa":[
+				2022,
+				10,
+				10
+			&#93;,
+			"knownTimePerQty": 40,
+			"knownTimePerCd": "",
+			"conGrtgTxt": "",
+			"callPrmsnUpdDa":[
+				2022,
+				11,
+				6
+			&#93;,
+			"faceToFaceInd": "",
+			"w8FailedInd": "",
+			"conTimeFreqCd": "",
+			"noemailRsnCd": "",
+			"alphaSrtFstGvnNa": "",
+			"conMthCd": "",
+			"callPrmsnScndyRsnCd": "CC",
+			"sourceBy": "",
+			"ctznIsoCtryCd" : "US",
+			"naTyCd": "",
+			"lgclDelDa":[
+				2022,
+				12,
+				12
+			&#93;,
+			"legalEntityDetail":{
+				"trDa":[
+					2022,
+					12,
+					11
+				&#93;,
+				"trAmndInd": "Y",
+				"trAmndDa": [
+					2022,
+					12,
+					12
+				&#93;,
+				"trLnAuthInd": "1",
+				"abcTrSucInd": "",
+				"thrptyAuthInd": "",
+				"unanmsCsntInd": "",
+				"corpTreAllwInd": "",
+				"lvngTrRvkInd": "Y",
+				"lvngTrTaxCd": "",
+				"isoCtryCd": "AF",
+				"treDcsnmkrQty": 15,
+				"setlrDcsdInd": "",
+				"trMngAcctAuthInd": "",
+				"trBkrInd": "N",
+				"retrPlanAdoptAgrmtCd": "",
+				"investmentRestrictions": [&#93;	
+			},
+			"emails":[
+				{
+					"emailId": 18112198,
+					"emailAdrTxt": "test@abc.com",
+					"crePrsnId": "",
+					"emailVrfcMthdTyCd": "EC",
+					"emailVrfcStatRevsnTS": [&#93;,
+					"cmnctUsgTyCds":[
+						"FIRM"
+					&#93;,
+					"emailVrfcStatInd": false,
+					"acctlnkPrsnIds": [&#93;,
+					"acctIds": [&#93;
+				}
+			&#93;,
+			"classifications":[
+				{
+					"conClassCd": "1",
+					"conLgcySysCd": "CU",
+					"irNo": 100100,
+					"brNo": 1001
+				},
+				{
+					"conClassCd": "2",
+					"conLgcySysCd": "AP",
+					"irNo": 100100,
+					"brNo": 1001
+				},
+				{
+					"conClassCd": "4",
+					"conLgcySysCd": "CP/AP",
+					"irNo": 100100,
+					"brNo": 1001
+				},
+			&#93;,
+			"isDataForNetwrokconnections": true,
+			"networkConnections":[
+				{
+					"rltdConInd": 345678954,
+					"conrlshpTyCd": "O",
+					"jobTitleDesc": "",
+					"creUt": "",
+					"creUidCd": "",
+					"crePgmNa": "",
+					"spseTinNo": "",
+					"spseTinTyCd": "",
+					"spseTinCtryCd": "",
+					"spseTinStatCd": "",
+					"emailPreSaleInd": ""
+				}
+			&#93;,
+			"addresses":[
+				{
+					"adrId": 254209951,
+					"fmtAddrLines":[
+						"123 TEST RD",
+						"ST LOUIS, MO 63144"
+					&#93;,
+					"bldgNa": "",
+					"subBldgTyCd":"",
+					"subBldgTyDesc":"",
+					"subBldgNa": "",
+					"bldgNo": "9028",
+					"strAdrNa": "TEST RD",
+					"poModeCd": "GD",
+					"poModeDesc": "",
+					"poBoxNo": "",
+					"poNa": "",
+					"pstlTownNa": "ST LOUIS",
+					"admvDivsnAbbrNa": "MO",
+					"isoCtryCd": "US",
+					"pstlCd": "63144",
+					"adrTyCd": "B",
+					"adrAttnLineCd": "",
+					"adrAttnLineNa": "",
+					"adrDlvrTyCd": "S",
+					"perStartDa":[
+						2021,
+						12,
+						10
+					&#93;,
+					"perEndDa":[
+						2022,
+						5,
+						5
+					&#93;,
+					"dlvrPtCd": "Removed by Security",
+					"setl1Na": "",
+					"setl2Na": "",
+					"mlstpNa": "",
+					"poBoxNoSufxTxt": "",
+					"pstlCdStrctId": "5",
+					"acptMainInd": "Y",
+					"addlAdrTxt": "",
+					"verifiedAddressLine1Txt": "",
+					"verifiedAddressLine2Txt": "",
+					"dpvCd": "",
+					"dpvFtnt1Cd": "",
+					"dpvFtnt2Cd": "",
+					"dpvFtnt3Cd": "",
+					"vndrVrfyTs": [&#93;,
+					"latNo": 567,
+					"lonNo": 879,
+					"cmraInd": "",
+					"creUt": [&#93;,
+					"revsnUt": "",
+					"cntyNa": "",
+					"adrVrfyCd": ""	
+				},
+				{
+					"adrId": 313765013,
+					"fmtAddrLines": [
+						"123 PROGRESS TEST",
+						"HAZELWOOD, MO 63043"
+					&#93;,
+					"bldgNa": "",
+					"subBldgTyCd":"",
+					"subBldgTyDesc":"",
+					"subBldgNa": "",
+					"bldgNo": "201",
+					"strAdrNa": "PROGRESS TEST",
+					"poModeCd": "GD",
+					"poModeDesc": "",
+					"poBoxNo": "",
+					"poNa": "",
+					"pstlTownNa": "HAZELWOOD",
+					"admvDivsnAbbrNa": "MO",
+					"isoCtryCd": "US",
+					"pstlCd": "63043",
+					"adrTyCd": "O",
+					"adrAttnLineCd": "",
+					"adrAttnLineNa": "",
+					"adrDlvrTyCd": "S",
+					"perStartDa":[
+						2021,
+						12,
+						10
+					&#93;,
+					"perEndDa":[
+						2022,
+						5,
+						5
+					&#93;,
+					"dlvrPtCd": "Removed by Security",
+					"setl1Na": "",
+					"setl2Na": "",
+					"mlstpNa": "",
+					"poBoxNoSufxTxt": "",
+					"pstlCdStrctId": "5",
+					"acptMainInd": "Y",
+					"addlAdrTxt": "",
+					"verifiedAddressLine1Txt": "",
+					"verifiedAddressLine2Txt": "",
+					"dpvCd": "",
+					"dpvFtnt1Cd": "",
+					"dpvFtnt2Cd": "",
+					"dpvFtnt3Cd": "",
+					"vndrVrfyTs": [&#93;,
+					"latNo": 456,
+					"lonNo": 765,
+					"cmraInd": "",
+					"creUt": [&#93;,
+					"revsnUt": "",
+					"cntyNa": "",
+					"adrVrfyCd": ""	
+				}
+			&#93;,
+			"phones":[
+				{
+					"telId": 260336283,
+					"telNo": "3145454123",
+					"formatted": "314-545-4123",
+					"telExtNo": "",
+					"telTyCd": "W",
+					"telDvcTyCd": "P",
+					"phnType": "WP",
+					"phnTypeDesc": "Work",
+					"telPrfdCd": "P",
+					"creAcctLnkPrsnId": 345,
+					"revsnAcctLnkPrsnId": 876,
+					"addlTelTxt": "",
+					"isoCtryCd": "US",
+					"telStrctId": "T",
+					"telVrfcStatInd": false,
+					"telVrfcMthdTyCd": "PC",
+					"telVrfcStatRevsnTs": [&#93;
+				},
+				{
+					"telId": 312189295,
+					"telNo": "3145455678",
+					"formatted": "314-545-5678",
+					"telExtNo": "",
+					"telTyCd": "H",
+					"telDvcTyCd": "P",
+					"phnType": "HP",
+					"phnTypeDesc": "Home",
+					"telPrfdCd": "N",
+					"creAcctLnkPrsnId": 876,
+					"revsnAcctLnkPrsnId": 342,
+					"addlTelTxt": "",
+					"isoCtryCd": "US",
+					"telStrctId": "T",
+					"telVrfcStatInd": false,
+					"telVrfcMthdTyCd": "PC",
+					"telVrfcStatRevsnTs": [&#93;
+				}
+			&#93;,
+			"crbtId": 23467,
+			"identificationMethods": [
+				{
+					"prsnalIdTyCd": 2,
+				"prsnalIdTxt": "1",
+				"idIssueDa":[
+					2020,
+					1,
+					1
+				&#93;,
+				"idExpirDa":[
+					2030,
+					1,
+					10
+				&#93;,
+				"vrfyIdStatCd": "U",
+				"idViewedInd": "Y",
+				"isoCtryCd": "US",
+				"admvDivsnAbbrNa": "IL",
+				"docNo": 765,
+				"creUt": "2022-11-09-20.56.18.701000",
+				"bkBrTxt": "",
+				"bkNa": "",
+				"bkInstNoTxt": "",
+				"bkAcctNoTxt":"",
+				"bkTrnstNoTxt":"",
+				"prsnIdSeqNo": 2345	
+				}	
+			&#93;,
+			"citizenships":[
+				{
+					"ctznIsoCtryCd": "US"
+				}
+			&#93;,
+			"colleges":[&#93;,
+			"freeFormat": [&#93;,
+			"hobbies": [&#93;,
+			"interests": [&#93;,
+			"favorites":[&#93;,
+			"otherLeadSrc":[&#93;,
+			"characteristicList":[
+				{
+					"conCharCd": "OLS",
+					"conCharTxt1": "Existing client",
+					"conCharTxt2": "",
+					"conCharTxt13":""
+				}
+			&#93;,
+			"mailingNames":{
+				"Mailing": ""
+			},
+			"irIsoCtryCd": "US",
+			"creUt": "2018-07-07-05.42.53.499643",
+			"creUidCd": "GNAABC822",
+			"crePgmNa": "GNAABC822",
+			"revsnUidCd": "T12286U1",
+			"netLiqAssetAmt": 567,
+			"pepCd": "",
+			"sendMtrlsInd": "",
+			"naDsclrInd": "",
+			"solInd":"",
+			"invstExperCd": "O",
+			"w9RcvInd":"",
+			"incptatInd": "Y",
+			"mltryStatCd": "A",
+			"mltryBrCd": "5",
+			"mltryPgrdeCd": "E02",
+			"fatcaInfo":{},
+			"shareHolderInfos":[
+				{
+					"conId": 220447402,
+					"gstnCatCd": "NI",
+					"subacctSymSeqNo": 1,
+					"symCdTxt": "GOOG",
+					"issrNa": "Google"
+				},
+				{
+					"conId": 220447402,
+					"gstnCatCd": "NI",
+					"subacctSymSeqNo": 2,
+					"symCdTxt": "AAPL",
+					"issrNa": "Apple"
+				},
+				{
+					"conId": 220447402,
+					"gstnCatCd": "NI",
+					"subacctSymSeqNo": 3,
+					"symCdTxt": "EGG",
+					"issrNa": "EGG"
+				}
+			&#93;,
+			"annlEarnIncmAmt": 10000,
+			"identityConfirmationCd": ""	
+		},
+		"creUid": "p123456",
+		"creTs": "p123456",
+		"revsnUid": "p123456",
+		"revsnTs": "p123456",
+		"tableName": "CONTACT_12250",
+		"authToken": "",
+		"correlationId": "con-000000000001",
+		"updatedFileds": [&#93;,
+		"whereFields":{
+			"conId": "287540369",
+			"adrId": "254209951"
+		}
+	}
+}&#93;&#93;></ee:set-variable>
+			</ee:variables>
+		</ee:transform> [STUDIO] -->
+		<ee:transform doc:name="ContactEntityRelationshipPayload" doc:id="ff25909d-6a96-4568-a848-b511d96b0165" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"metadata":{
+		"action": "insert",
+		"publisher": "Mainframe",
+		"tableName": "CON_RLTD_PTY_12283",
+		"workflowsource": "",
+		"offset":"1016548",
+		"partition": "9",
+		"createtime": "2025-08-01 T12.40.56.828Z"
+		
+	},
+	"payload":{
+		"contact":{
+			"conId": 287540369,
+			"leNa": "Bank of ABC",
+			"leFormCd": "A",
+			"birthDa":[
+				1980,
+				1,
+				1
+			],
+			"deathDa": [
+				2000,
+				1,
+				1
+			],
+			"gndrCd": "M",
+			"gndrDesc": "Male",
+			"mrtlStatCd": "M",
+			"mrtlStatDesc": "Married",
+			"annlIncmAmt": 123000,
+			"conTyCd": "L",
+			"actlRetrMth": 1,
+			"actlRetrYr": 2,
+			"birthIsoCtryCd": "AF",
+			"birthYyyyDa": 24,
+			"emplrAdrTxt": "1234 TEST RD",
+			"emplrNa": "Employer",
+			"empltInd": "Y",
+			"esCityNa": "St Louis",
+			"esAdmDivAbbrNa": "MO",
+			"esIsoCtryCd": "US",
+			"estbDa":[
+				2021,
+				12,
+				10
+			],
+			"keyRefSrceInd": "",
+			"mrgeDa": [
+				202,
+				1,
+				1
+			],
+			"netWrthAmt": 1000000,
+			"occupGrpCd": "100",
+			"retrInd": "N",
+			"solForChrtyInd": "",
+			"telCallPrfdCd": "1",
+			"usCaTaxTrtyInd": "",
+			"emplCnt": 100,
+			"emplAvgAgeNo": 40,
+			"taxRtPct": 50,
+			"netIncmAmt": 66,
+			"totSalesAmt": 100000,
+			"sboInd": "",
+			"leFormTribalLawInd": "",
+			"leChrtyInd": "",
+			"ptnrshpEndDthPtnrInd": "",
+			"abcemplCd": "",
+			"nyseFirmCd": "",
+			"publyTrdCoCd": "",
+			"secFirmCd": "",
+			"ctlShrhldrCd": "",
+			"fstGvnNa": "",
+			"midGvnNa": "",
+			"mainFamNa": "Test Contact",
+			"conPrfdFstNa": "Preferred Name",
+			"alphaDsplyNa": "Bank of ABC",
+			"alphaSortNa": "Bank of ABC",
+			"fullInitsNa": "",
+			"othFamNa": "",
+			"sltnCd": "Y",
+			"sltnDesc": "",
+			"snrtySufxCd": "2",
+			"snrtySufxDesc": "",
+			"callPrmsnInd": true,
+			"callPrmsnAsked": false,
+			"revsnUt": "2025-08-10-15.16.39.164000",
+			"taxInfo":{
+				"tinTyCd": "T",
+				"tinNo": "990296123",
+				"isoCtryCd": "US",
+				"tinNoStatCd": "Y",
+				"prtOnAuthFormInd": ""
+			},
+			"taxInfoList": [
+				{
+					"tinTyCd": "T",
+					"tinNo": "990296123",
+					"isoCtryCd": "US",
+					"tinNoStatCd": "Y",
+					"prtOnAuthFormInd": ""
+				}
+			],
+			"rsdnIsoCtryCd": "US",
+			"rsdnAdmvDivAbbr": "MO",
+			"massMailInd": "N",
+			"locId": "en_US",
+			"conSgmtCd": "",
+			"leadSrceTyCd": "W",
+			"childGiftInd": "",
+			"xtrlAssetOwnInd": "",
+			"isoA3CrncyCd": "USD",
+			"vndrAcctNo": "",
+			"prosSrceCd": "",
+			"grprntInd": "",
+			"dpdntQty": 30,
+			"termDa":[
+				2022,
+				8,
+				6
+			],
+			"mostRcntResolDa":[
+				2022,
+				10,
+				10
+			],
+			"knownTimePerQty": 40,
+			"knownTimePerCd": "",
+			"conGrtgTxt": "",
+			"callPrmsnUpdDa":[
+				2022,
+				11,
+				6
+			],
+			"faceToFaceInd": "",
+			"w8FailedInd": "",
+			"conTimeFreqCd": "",
+			"noemailRsnCd": "",
+			"alphaSrtFstGvnNa": "",
+			"conMthCd": "",
+			"callPrmsnScndyRsnCd": "CC",
+			"sourceBy": "",
+			"ctznIsoCtryCd" : "US",
+			"naTyCd": "",
+			"lgclDelDa":[
+				2022,
+				12,
+				12
+			],
+			"legalEntityDetail":{
+				"trDa":[
+					2022,
+					12,
+					11
+				],
+				"trAmndInd": "Y",
+				"trAmndDa": [
+					2022,
+					12,
+					12
+				],
+				"trLnAuthInd": "1",
+				"abcTrSucInd": "",
+				"thrptyAuthInd": "",
+				"unanmsCsntInd": "",
+				"corpTreAllwInd": "",
+				"lvngTrRvkInd": "Y",
+				"lvngTrTaxCd": "",
+				"isoCtryCd": "AF",
+				"treDcsnmkrQty": 15,
+				"setlrDcsdInd": "",
+				"trMngAcctAuthInd": "",
+				"trBkrInd": "N",
+				"retrPlanAdoptAgrmtCd": "",
+				"investmentRestrictions": []	
+			},
+			"emails":[
+				{
+					"emailId": 18112198,
+					"emailAdrTxt": "test@abc.com",
+					"crePrsnId": "",
+					"emailVrfcMthdTyCd": "EC",
+					"emailVrfcStatRevsnTS": [],
+					"cmnctUsgTyCds":[
+						"FIRM"
+					],
+					"emailVrfcStatInd": false,
+					"acctlnkPrsnIds": [],
+					"acctIds": []
+				}
+			],
+			"classifications":[
+				{
+					"conClassCd": "1",
+					"conLgcySysCd": "CU",
+					"irNo": 100100,
+					"brNo": 1001
+				},
+				{
+					"conClassCd": "2",
+					"conLgcySysCd": "AP",
+					"irNo": 100100,
+					"brNo": 1001
+				},
+				{
+					"conClassCd": "4",
+					"conLgcySysCd": "CP/AP",
+					"irNo": 100100,
+					"brNo": 1001
+				},
+			],
+			"isDataForNetwrokconnections": true,
+			"networkConnections":[
+				{
+					"rltdConInd": 345678954,
+					"conrlshpTyCd": "O",
+					"jobTitleDesc": "",
+					"creUt": "",
+					"creUidCd": "",
+					"crePgmNa": "",
+					"spseTinNo": "",
+					"spseTinTyCd": "",
+					"spseTinCtryCd": "",
+					"spseTinStatCd": "",
+					"emailPreSaleInd": ""
+				}
+			],
+			"addresses":[
+				{
+					"adrId": 254209951,
+					"fmtAddrLines":[
+						"123 TEST RD",
+						"ST LOUIS, MO 63144"
+					],
+					"bldgNa": "",
+					"subBldgTyCd":"",
+					"subBldgTyDesc":"",
+					"subBldgNa": "",
+					"bldgNo": "9028",
+					"strAdrNa": "TEST RD",
+					"poModeCd": "GD",
+					"poModeDesc": "",
+					"poBoxNo": "",
+					"poNa": "",
+					"pstlTownNa": "ST LOUIS",
+					"admvDivsnAbbrNa": "MO",
+					"isoCtryCd": "US",
+					"pstlCd": "63144",
+					"adrTyCd": "B",
+					"adrAttnLineCd": "",
+					"adrAttnLineNa": "",
+					"adrDlvrTyCd": "S",
+					"perStartDa":[
+						2021,
+						12,
+						10
+					],
+					"perEndDa":[
+						2022,
+						5,
+						5
+					],
+					"dlvrPtCd": "Removed by Security",
+					"setl1Na": "",
+					"setl2Na": "",
+					"mlstpNa": "",
+					"poBoxNoSufxTxt": "",
+					"pstlCdStrctId": "5",
+					"acptMainInd": "Y",
+					"addlAdrTxt": "",
+					"verifiedAddressLine1Txt": "",
+					"verifiedAddressLine2Txt": "",
+					"dpvCd": "",
+					"dpvFtnt1Cd": "",
+					"dpvFtnt2Cd": "",
+					"dpvFtnt3Cd": "",
+					"vndrVrfyTs": [],
+					"latNo": 567,
+					"lonNo": 879,
+					"cmraInd": "",
+					"creUt": [],
+					"revsnUt": "",
+					"cntyNa": "",
+					"adrVrfyCd": ""	
+				},
+				{
+					"adrId": 313765013,
+					"fmtAddrLines": [
+						"123 PROGRESS TEST",
+						"HAZELWOOD, MO 63043"
+					],
+					"bldgNa": "",
+					"subBldgTyCd":"",
+					"subBldgTyDesc":"",
+					"subBldgNa": "",
+					"bldgNo": "201",
+					"strAdrNa": "PROGRESS TEST",
+					"poModeCd": "GD",
+					"poModeDesc": "",
+					"poBoxNo": "",
+					"poNa": "",
+					"pstlTownNa": "HAZELWOOD",
+					"admvDivsnAbbrNa": "MO",
+					"isoCtryCd": "US",
+					"pstlCd": "63043",
+					"adrTyCd": "O",
+					"adrAttnLineCd": "",
+					"adrAttnLineNa": "",
+					"adrDlvrTyCd": "S",
+					"perStartDa":[
+						2021,
+						12,
+						10
+					],
+					"perEndDa":[
+						2022,
+						5,
+						5
+					],
+					"dlvrPtCd": "Removed by Security",
+					"setl1Na": "",
+					"setl2Na": "",
+					"mlstpNa": "",
+					"poBoxNoSufxTxt": "",
+					"pstlCdStrctId": "5",
+					"acptMainInd": "Y",
+					"addlAdrTxt": "",
+					"verifiedAddressLine1Txt": "",
+					"verifiedAddressLine2Txt": "",
+					"dpvCd": "",
+					"dpvFtnt1Cd": "",
+					"dpvFtnt2Cd": "",
+					"dpvFtnt3Cd": "",
+					"vndrVrfyTs": [],
+					"latNo": 456,
+					"lonNo": 765,
+					"cmraInd": "",
+					"creUt": [],
+					"revsnUt": "",
+					"cntyNa": "",
+					"adrVrfyCd": ""	
+				}
+			],
+			"phones":[
+				{
+					"telId": 260336283,
+					"telNo": "3145454123",
+					"formatted": "314-545-4123",
+					"telExtNo": "",
+					"telTyCd": "W",
+					"telDvcTyCd": "P",
+					"phnType": "WP",
+					"phnTypeDesc": "Work",
+					"telPrfdCd": "P",
+					"creAcctLnkPrsnId": 345,
+					"revsnAcctLnkPrsnId": 876,
+					"addlTelTxt": "",
+					"isoCtryCd": "US",
+					"telStrctId": "T",
+					"telVrfcStatInd": false,
+					"telVrfcMthdTyCd": "PC",
+					"telVrfcStatRevsnTs": []
+				},
+				{
+					"telId": 312189295,
+					"telNo": "3145455678",
+					"formatted": "314-545-5678",
+					"telExtNo": "",
+					"telTyCd": "H",
+					"telDvcTyCd": "P",
+					"phnType": "HP",
+					"phnTypeDesc": "Home",
+					"telPrfdCd": "N",
+					"creAcctLnkPrsnId": 876,
+					"revsnAcctLnkPrsnId": 342,
+					"addlTelTxt": "",
+					"isoCtryCd": "US",
+					"telStrctId": "T",
+					"telVrfcStatInd": false,
+					"telVrfcMthdTyCd": "PC",
+					"telVrfcStatRevsnTs": []
+				}
+			],
+			"crbtId": 23467,
+			"identificationMethods": [
+				{
+					"prsnalIdTyCd": 2,
+				"prsnalIdTxt": "1",
+				"idIssueDa":[
+					2020,
+					1,
+					1
+				],
+				"idExpirDa":[
+					2030,
+					1,
+					10
+				],
+				"vrfyIdStatCd": "U",
+				"idViewedInd": "Y",
+				"isoCtryCd": "US",
+				"admvDivsnAbbrNa": "IL",
+				"docNo": 765,
+				"creUt": "2022-11-09-20.56.18.701000",
+				"bkBrTxt": "",
+				"bkNa": "",
+				"bkInstNoTxt": "",
+				"bkAcctNoTxt":"",
+				"bkTrnstNoTxt":"",
+				"prsnIdSeqNo": 2345	
+				}	
+			],
+			"citizenships":[
+				{
+					"ctznIsoCtryCd": "US"
+				}
+			],
+			"colleges":[],
+			"freeFormat": [],
+			"hobbies": [],
+			"interests": [],
+			"favorites":[],
+			"otherLeadSrc":[],
+			"characteristicList":[
+				{
+					"conCharCd": "OLS",
+					"conCharTxt1": "Existing client",
+					"conCharTxt2": "",
+					"conCharTxt13":""
+				}
+			],
+			"mailingNames":{
+				"Mailing": ""
+			},
+			"irIsoCtryCd": "US",
+			"creUt": "2018-07-07-05.42.53.499643",
+			"creUidCd": "GNAABC822",
+			"crePgmNa": "GNAABC822",
+			"revsnUidCd": "T12286U1",
+			"netLiqAssetAmt": 567,
+			"pepCd": "",
+			"sendMtrlsInd": "",
+			"naDsclrInd": "",
+			"solInd":"",
+			"invstExperCd": "O",
+			"w9RcvInd":"",
+			"incptatInd": "Y",
+			"mltryStatCd": "A",
+			"mltryBrCd": "5",
+			"mltryPgrdeCd": "E02",
+			"fatcaInfo":{},
+			"shareHolderInfos":[
+				{
+					"conId": 220447402,
+					"gstnCatCd": "NI",
+					"subacctSymSeqNo": 1,
+					"symCdTxt": "GOOG",
+					"issrNa": "Google"
+				},
+				{
+					"conId": 220447402,
+					"gstnCatCd": "NI",
+					"subacctSymSeqNo": 2,
+					"symCdTxt": "AAPL",
+					"issrNa": "Apple"
+				},
+				{
+					"conId": 220447402,
+					"gstnCatCd": "NI",
+					"subacctSymSeqNo": 3,
+					"symCdTxt": "EGG",
+					"issrNa": "EGG"
+				}
+			],
+			"annlEarnIncmAmt": 10000,
+			"identityConfirmationCd": ""	
+		},
+		"creUid": "p123456",
+		"creTs": "p123456",
+		"revsnUid": "p123456",
+		"revsnTs": "p123456",
+		"tableName": "CONTACT_12250",
+		"authToken": "",
+		"correlationId": "con-000000000001",
+		"updatedFileds": [],
+		"whereFields":{
+			"conId": "287540369",
+			"adrId": "254209951"
+		}
+	}
+}]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+			</ee:variables>
+		</ee:transform>
+		<ee:transform doc:name="setPropertiesVars" doc:id="39f8faed-1972-4f90-bb42-657b664256f7" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="propertiesVars" ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"muleEnv": "${mule.env}",
+	"common": {
+		"api": {
+			"name": "${api.name}",
+			"version": "${api.version}",
+			"source": "${api.source}",
+			"target": "${api.target}",
+			"businessFunction": "${api.businessFunction}"
+		},
+		"flowName": {
+			main: "${flowName.main}",
+			contactEntrySubflow: "${flowName.contactEntrySubflow}",
+			dynamicEvaluateSubflow: "${flowName.dynamicEvaluateSubflow}",
+			relationship: "${flowName.relationship}",
+			planningGroup: "${flowName.planningGroup}",
+			schemaValidator: "${flowName.schemaValidator}",
+			contact:{
+				process: "${flowName.contact.process}"
+			},
+			address:{
+				process: "${flowName.address.process}"
+				
+			},
+			phone: {
+				process:  "${flowName.phone.process}"
+			}
+		},
+		tracePoint: {
+			processStart: "${tracePoint.processStart}",
+			processEnd: "${tracePoint.processEnd}",
+			flowStart: "${tracePoint.flowStart}",
+			flowEnd: "${tracePoint.flowEnd}",
+			subFlowStart: "${tracePoint.subFlowStart}",
+			subFlowEnd: "${tracePoint.subFlowEnd}",
+			beforeRequest: "${tracePoint.beforeRequest}",
+			afterRequest: "${tracePoint.afterRequest}"
+		},
+		"tableName": {
+			address: "${tableName.address}",
+			contact: "${tableName.contact}",
+			phone: "${tableName.phone}",
+			relationship: "${tableName.relationship}"
+		},
+		"salesforce": {
+			"object": {
+				account: "${salesforce.object.account}",
+				accountContact: "${salesforce.object.accountContact}",
+				acctFuncGrp: "${salesforce.object.acctFuncGrp}",
+				acctFuncGrpMembers: "${salesforce.object.acctFuncGrpMembers}",
+				contactPointAddress: "${salesforce.object.contactPointAddress}",
+				contactPointPhone: "${salesforce.object.contactPointPhone}",
+			}
+		}
+	}
+}]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<ee:transform doc:name="initVariables" doc:id="f5113dbf-10a7-4ac2-9892-b378732ac234" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="loggingVars" ><![CDATA[%dw 2.0
+var tableName = ["ACCT_FUNC_GRP_DTL_13088", "ACCT_FUNC_GRP_HDR_13087"]
+var objectId = if ((attributes.method == "POST") and (attributes.requestPath contains "contacts") and (tableName contains payload.metadata.tableName)) payload.payload.relationship.acctFuncGrpId
+else if(!isEmpty(payload.payload.contact.conId)) payload.payload.contact.conId
+else if(!isEmpty(payload.payload.contact.rltshpId)) payload.payload.contact.rltshpId
+else null 
+var actionType = if ((attributes.method == "POST") and (attributes.requestPath contains "contacts")) (if(payload.metadata.action contains "insert") "CREATE"
+	else if(payload.metadata.action contains "update") "UPDATE" else "DELETE")
+	else "RETRIEVE"
+output application/json skipNullOn="everywhere"
+---
+{
+	apiName: vars.propertiesVars.common.api.name,
+	flowName: attributes.requestPath,
+	actionType: actionType,
+	objectId: objectId,
+	executionState: vars.propertiesVars.common.tracePoint.processStart,
+	correlationId: attributes.headers.'x-correlation-id' default correlationId,
+	(conId: payload.payload.contact.conId) if ((attributes.method == "POST") and (attributes.requestPath contains "contacts") and !isEmpty(payload.payload.contact)),
+	(rltshpId: payload.payload.contact.rltshpId) if ((attributes.method == "POST") and (attributes.requestPath contains "contacts") and !isEmpty(payload.payload.relationship)),
+	(offset: payload.metadata.offset) if ((attributes.method == "POST") and (attributes.requestPath contains "contacts")),
+	(partition: payload.metadata.partition) if ((attributes.method == "POST") and (attributes.requestPath contains "contacts")),
+	content: payload,
+	currentStage: null
+}]]></ee:set-variable>
+				<ee:set-variable variableName="objectType" ><![CDATA[%dw 2.0
+output application/json
+---
+if(attributes.Method != "POST") null
+else if(payload.metadata.tableName == "ACCT_FUNC_GRP_HDR_13087") vars.propertiesVars.common.salesforce.object.acctFuncGrp
+else if(payload.metadata.tableName == "ACCT_FUNC_GRP_DTL_13088") vars.propertiesVars.common.salesforce.object.acctFuncGrpMembers
+else if(payload.metadata.tableName == "RLTSHP_13120") vars.propertiesVars.common.salesforce.object.account
+else if(payload.metadata.tableName == vars.propertiesVars.common.tableName.phone) vars.propertiesVars.common.salesforce.object.ContactPointPhone
+else if(payload.metadata.tableName == vars.propertiesVars.common.tableName.address) vars.propertiesVars.common.salesforce.object.ContactPointAddress
+else if(payload.metadata.tableName == vars.propertiesVars.common.tableName.relationship and payload.payload.contact.conTyCd == "L") vars.propertiesVars.common.salesforce.object.accountContact
+else if(payload.metadata.tableName == vars.propertiesVars.common.tableName.relationship and payload.payload.contact.conTyCd == "I") vars.propertiesVars.common.salesforce.object.accountContact
+else if(vars.propertiesVars.common.tableName.contact contains(trim(upper(payload.metadata.tableName)))) vars.propertiesVars.common.salesforce.object.account
+else null
+
+]]></ee:set-variable>
+				<ee:set-variable variableName="requestHeaders" ><![CDATA[%dw 2.0
+output application/json
+---
+if((attributes.requestPath contains "contacts") and (attributes.method == "POST")) payload.metadata else ""]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<logger level="INFO" doc:name="Request Logger" doc:id="295f458e-975e-49e5-befd-2f9c36d0ff20" message='#[vars.loggingVars]'/>
+		<apikit:router config-ref="legacy-to-sf-contact-api-config" />
+		<error-handler ref="globalErrorHandler" />
+    </flow>
+    <flow name="legacy-to-sf-contact-api-console">
+        <http:listener config-ref="legacy-to-sf-contact-api-httpListenerConfig" path="/console/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:console config-ref="legacy-to-sf-contact-api-config" />
+        <error-handler>
+            <on-error-propagate type="APIKIT:NOT_FOUND">
+                <ee:transform doc:name="Transform Message">
+                    <ee:message>
+                        <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{message: "Resource not found"}]]></ee:set-payload>
+                    </ee:message>
+                    <ee:variables>
+                        <ee:set-variable variableName="httpStatus">404</ee:set-variable>
+                    </ee:variables>
+                </ee:transform>
+            </on-error-propagate>
+        </error-handler>
+    </flow>
+    <flow name="get:\health:legacy-to-sf-contact-api-config" doc:id="6ea2a848-db8d-443b-8c49-890524470319">
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  status: "OK"
+} as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+    <flow name="get:\healthcheck:legacy-to-sf-contact-api-config">
+        <ee:transform doc:name="Transform Message">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  message: "OK",
+  reason: "Health-Check",
+  response: {
+    application: "legacy-to-sf-sync-contact-papi",
+    buildVersion: "1.0.0",
+    buildTimestamp: "2025-08-03T00:01:00.0000000Z",
+    code: "OK",
+    failed: false,
+    host: "10.25.12.224",
+    tier: "dev",
+    systems: [
+      {
+        code: "OK",
+        message: "Salesforce connection is OK",
+        name: "abc.salesforce.com"
+      }, 
+      {
+        code: "OK",
+        message: "legacy-to-sf-sync-contact-sapi is reachable",
+        name: "legacy-to-sf-sync-contact-sapi"
+      }
+    ]
+  },
+  status: 200
+} as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+    <flow name="post:\contacts:application\json:legacy-to-sf-contact-api-config">
+        <flow-ref doc:name="Flow-Ref-contact-entry-subflow" doc:id="6c69dfdd-2460-432f-a088-9395cdbacf66" name="contact-entry-subflow"/>
+    </flow>
+</mule>

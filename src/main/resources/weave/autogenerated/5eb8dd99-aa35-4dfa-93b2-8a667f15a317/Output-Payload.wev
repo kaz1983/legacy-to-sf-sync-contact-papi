@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_5eb8dd99_aa35_4dfa_93b2_8a667f15a317_Output_Payload = { _?: Any } {"description": "Defines the message bodt post call request"}
+

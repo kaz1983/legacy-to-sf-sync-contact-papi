@@ -1,0 +1,50 @@
+api:  
+  name: "legacy-to-sf-sync-contact-papi"
+  version: "V1"
+  source: "LEGACY"
+  target: "SALESFORCE"
+  businessFunction: "FWSync"
+flowName:
+  main: "contact-entry-subflow"
+  contactEntrySubflow: "contact-entry-subflow"
+  dynamicEvaluateSubflow: "dynamic-evaluate-subflow"
+  relationship: "relationship-subflow"
+  planningGroup: "planning-group-subflow"
+  schemaValidator: "contact-schema-validator-subflow"
+  contact:
+    process: "contact-subflow"
+  address:
+    process: "address-subflow"
+  phone: 
+    process: "phone-subflow"
+tableName:
+  parentContactTable: "CONTACT_12250"
+  contact: CONTACT_12250,CONTACT_IR_12257,CON_IR_CLASS_12587,MAILING_NAM_12252,CON_NAME_12284,CONTACT_TAX_12500
+  address: "CON_ADDRESS_12285"
+  phone: "CON_PHONE_12286"
+  relationship: "CON_RLTD_PTY_12283"
+  planningGroup: RLTSHP_13120,ACCT_FUNC_GRP_DTL_13088,ACCT_FUNC_GRP_HDR_13087
+  CONTACT_12250: "CONTACT_12250"
+
+tracePoint:
+  processStart: "PROCESS_START"
+  processEnd: "PROCESS_END"
+  flowStart: "FLOW_START"
+  flowEnd: "FLOW_END"
+  subFlowStart: "SUBFLOW_START"
+  subFlowEnd: "SUBFLOW_END"
+  beforeRequest: "BEFORE_REQUEST"
+  afterRequest: "AFTER_REQUEST"
+currentStage:
+  skipMessage: ""
+  
+   
+salesforce:
+  object:
+    account: "Account"
+    accountContact: "FinServ__AccountAccountRelation__c"
+    acctFuncGrp: "Z_EJDBX_AccountFunctionalGroup__c"
+    acctFuncGrpMembers: "Z_EJDBX_AccountFunctionalGroupMember__c"
+    contactPointAddress: "ContactPointAddress"
+    contactPointPhone: "ContactPointPhone"
+    
